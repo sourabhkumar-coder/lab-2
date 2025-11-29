@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Music Landing - Replica</title>
+
+    <!-- Google fonts (if offline, remove or replace) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #e2553a;
+            /* coral heading color similar to image */
+            --muted: #777;
+            --card-bg: #fff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #222;
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        h1.section-title {
+            text-align: center;
+            color: var(--accent);
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            margin: 10px 0 28px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Features row (icons with title + text) --- */
+        .features {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            margin-bottom: 40px;
+        }
+
+        .feature {
+            width: 220px;
+            text-align: center;
+        }
+
+        .feat-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            color: #54b5ff;
+            font-size: 36px;
+        }
+
+        .feature h4 {
+            margin: 8px 0 6px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .feature p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* --- Featured Guests cards --- */
+        .guests-wrapper {
+            display: flex;
+            gap: 28px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            margin-bottom: 44px;
+        }
+
+        .guest-card {
+            width: 300px;
+            background: var(--card-bg);
+            padding: 26px 20px 22px;
+            box-shadow: var(--shadow);
+            border-radius: 4px;
+            text-align: center;
+            position: relative;
+        }
+
+        .guest-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin: -76px auto 14px;
+            /* lift avatar above card like image */
+            overflow: hidden;
+            border: 8px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+            background: #eee;
+        }
+
+        .guest-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .guest-card h3 {
+            margin: 8px 0 10px;
+            font-family: "Playfair Display", serif;
+            font-size: 18px;
+        }
+
+        .guest-card p {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .btn-reg {
+            display: inline-block;
+            background: #8f4b48;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+            box-shadow: 0 6px 14px rgba(143, 75, 72, 0.18);
+        }
+
+        /* --- Gallery / "Buy what's new" --- */
+        .gallery-title {
+            text-align: center;
+            color: var(--accent);
+            font-family: "Playfair Display", serif;
+            font-size: 26px;
+            margin: 28px 0 18px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .tile {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+        }
+
+        .tile .thumb {
+            width: 100%;
+            padding-top: 70%;
+            /* aspect ratio */
+            position: relative;
+            overflow: hidden;
+            background: #f3f3f3;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .tile .thumb img {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tile h4 {
+            margin: 12px 8px 6px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .tile p {
+            margin: 0 8px 18px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Very large screens - center content and alignment */
+        @media (max-width:1100px) {
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width:860px) {
+            .features {
+                gap: 14px;
+            }
+
+            .feature {
+                width: 180px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .guest-card {
+                width: 260px;
+            }
+        }
+
+        @media (max-width:520px) {
+            .features {
+                gap: 10px;
+            }
+
+            .feature {
+                width: 48%;
+            }
+
+            .guests-wrapper {
+                gap: 16px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .guest-avatar {
+                margin-top: -58px;
+                width: 88px;
+                height: 88px;
+            }
+        }
+
+        /* small top spacer to create the circular avatars overlapping the cards like in photo */
+        .guests-section {
+            margin-top: 36px;
+            padding-top: 48px;
+        }
+
+        /* subtle horizontal rule spacing */
+        .spacer {
+            height: 26px
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- features heading -->
+        <h1 class="section-title">Get ready for seamless online music</h1>
+
+        <!-- features row -->
+        <div class="features" aria-hidden="false">
+            <div class="feature">
+                <div class="feat-icon">⬇️</div>
+                <h4>Offline mode</h4>
+                <p>Save and listen anywhere.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feat-icon">🔊</div>
+                <h4>High quality audio.</h4>
+                <p>Enjoy the full range of sound.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feat-icon">🚫</div>
+                <h4>No ads.</h4>
+                <p>Enjoy nonstop music.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feat-icon">⏭️</div>
+                <h4>Unlimited skips.</h4>
+                <p>Just tap skip.</p>
+            </div>
+        </div>
+
+        <!-- Featured Guests -->
+        <section class="guests-section">
+            <h1 class="section-title">Featured Guests</h1>
+
+            <div class="guests-wrapper">
+                <div class="guest-card" aria-label="guest Megan Smith">
+                    <div class="guest-avatar">
+                        <!-- use your provided image path here (developer message) -->
+                        <img src="Virat kohli.jpg" alt="Virat Kohli">
+                    </div>
+                    <h3>Virat Kohli</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet, provident! Lorem ipsum dolor.</p>
+                    <a class="btn-reg" href="#">Register</a>
+                </div>
+
+                <div class="guest-card" aria-label="guest Brooke Kagle">
+                    <div class="guest-avatar">
+                        <img src="Rohit Sharma.jpg" alt="Rohit Sharma">
+                    </div>
+                    <h3>Rohit Sharma</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet, provident! Lorem ipsum dolor.</p>
+                    <a class="btn-reg" href="#">Register</a>
+                </div>
+
+                <div class="guest-card" aria-label="guest Philip Martin">
+                    <div class="guest-avatar">
+                        <img src="Hardik Pandya.jpg" alt="Hardik Pandya">
+                    </div>
+                    <h3>Hardik Pandya</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet, provident! Lorem ipsum dolor.</p>
+                    <a class="btn-reg" href="#">Register</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="spacer"></div>
+
+        <!-- Buy what's new -->
+        <h2 class="gallery-title">BUY WHAT'S NEW</h2>
+
+        <div class="gallery" role="list">
+            <div class="tile" role="listitem">
+                <div class="thumb"><img src="download1.jpg" alt="Garage Band 1"></div>
+                <h4>Garage Band</h4>
+                <p>Radio Station</p>
+            </div>
+
+            <div class="tile" role="listitem">
+                <div class="thumb"><img src="download2.jpg" alt="Garage Band 2"></div>
+                <h4>Garage Band</h4>
+                <p>Radio Station</p>
+            </div>
+
+            <div class="tile" role="listitem">
+                <div class="thumb"><img src="download3.jpg" alt="Garage Band 3"></div>
+                <h4>Garage Band</h4>
+                <p>Radio Station</p>
+            </div>
+
+            <div class="tile" role="listitem">
+                <div class="thumb"><img src="download4.jpg" alt="Garage Band 4"></div>
+                <h4>Garage Band</h4>
+                <p>Radio Station</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
